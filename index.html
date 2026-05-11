@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAAND × 小红书投放复盘报告 2025.8–2026.1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+:root {
+  --olive:#7A8C6E; --oliveD:#5C6B52; --oliveL:#A3B496;
+  --cream:#F5F0E8; --creamD:#EDE6D6;
+  --charcoal:#2C2C2C; --accent:#C8B89A; --muted:#8A8A8A; --white:#FFFFFF;
+  --F:'Noto Serif SC',Georgia,serif;
+}
+.reveal,.reveal h1,.reveal h2,.reveal h3,.reveal p,.reveal li{font-family:var(--F);color:var(--charcoal)}
+.reveal .slides section{height:100%;padding:0;box-sizing:border-box;text-align:left;font-size:16px}
+
+/* ── layout shell ── */
+.slide-inner{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.bg-light{background:linear-gradient(135deg,#F5F0E8 0%,#EDE6D6 100%)}
+.bg-dark{background:linear-gradient(135deg,#5C6B52 0%,#2C2C2C 100%)}
+
+/* top chrome */
+.top-bar{height:5px;background:var(--olive);flex-shrink:0}
+.top-bar.accent{background:var(--accent)}
+.corner-tl{position:absolute;top:0;left:0;width:28px;height:28px;background:var(--olive)}
+.corner-br{position:absolute;bottom:0;right:0;width:28px;height:28px;background:var(--olive)}
+.corner-tl.dark,.corner-br.dark{background:var(--oliveL)}
+.logo{position:absolute;top:14px;left:40px;z-index:20}
+.logo .l1{font-family:var(--F);font-size:14px;font-weight:900;letter-spacing:6px;color:var(--charcoal);line-height:1}
+.logo .l2{font-family:var(--F);font-size:7px;letter-spacing:10px;color:var(--olive);margin-top:2px;display:block}
+.logo.dark .l1{color:#fff}
+.logo.dark .l2{color:var(--oliveL)}
+.slide-num{position:absolute;top:14px;right:40px;font-family:var(--F);font-size:10px;color:var(--muted);z-index:20}
+.slide-num.dark{color:rgba(255,255,255,.4)}
+.slide-footer{height:20px;display:flex;align-items:center;justify-content:center;font-family:var(--F);font-size:8px;color:var(--muted);flex-shrink:0}
+.slide-footer.dark{color:rgba(255,255,255,.3)}
+
+/* glass card */
+.glass{background:rgba(255,255,255,.84);border:1.4px solid rgba(255,255,255,.65);box-shadow:0 5px 20px rgba(0,0,0,.1);border-radius:10px;overflow:hidden}
+
+/* ── header block (title+subtitle) ── */
+.slide-head{padding:4px 4% 4px 230px;flex-shrink:0}
+.slide-head.full{padding-left:230px}
+.slide-head h2{font-family:var(--F);font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--charcoal);margin:0 0 6px}
+.slide-head p{font-family:var(--F);font-size:clamp(12px,1.1vw,14px);color:var(--olive);margin:0}
+.slide-head h2.dark{color:#fff}
+.slide-head p.dark{color:var(--oliveL)}
+
+/* ── body area (flex:1, fills remaining) ── */
+.slide-body{flex:1;display:flex;gap:10px;padding:0 3% 8px;min-height:0}
+
+/* ══ S1 COVER ══ */
+.s1-inner{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.s1-watermark{position:absolute;font-size:clamp(80px,18vw,200px);font-weight:900;color:rgba(255,255,255,.055);letter-spacing:.3em;text-align:center;pointer-events:none;font-family:var(--F);white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);width:120%}
+.s1-card{width:52%;padding:40px 48px;text-align:center;position:relative;z-index:2}
+.s1-logo{font-family:var(--F);font-size:clamp(32px,4.2vw,48px);font-weight:900;letter-spacing:.5em;color:var(--charcoal)}
+.s1-sub{font-family:var(--F);font-size:clamp(12px,1.4vw,15px);letter-spacing:.6em;color:var(--olive);margin-top:6px}
+.s1-div{width:60%;height:1px;background:var(--accent);margin:18px auto}
+.s1-title{font-family:var(--F);font-size:clamp(17px,2.2vw,23px);font-weight:700;color:var(--charcoal)}
+.s1-period{font-family:var(--F);font-size:clamp(12px,1.4vw,15px);color:var(--olive);margin-top:8px}
+.s1-stats{display:flex;justify-content:space-around;margin-top:24px;gap:10px}
+.s1-stat-val{font-family:var(--F);font-size:clamp(16px,2.1vw,20px);font-weight:700;color:var(--olive)}
+.s1-stat-lbl{font-family:var(--F);font-size:clamp(11px,1vw,13px);color:var(--muted);margin-top:4px}
+
+/* ══ S2 CONCLUSION ══ */
+.s2-grid{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.s2-row{display:flex;gap:10px;flex:1;min-height:0}
+.s2-card{padding:14px 16px;display:flex;flex-direction:column}
+.s2-num{font-family:var(--F);font-size:clamp(22px,2.8vw,28px);font-weight:900;color:var(--olive)}
+.s2-bar{width:24px;height:3px;background:var(--accent);margin:8px 0}
+.s2-title{font-family:var(--F);font-size:clamp(16px,1.7vw,20px);font-weight:700;color:var(--charcoal);margin-bottom:8px}
+.s2-desc{font-family:var(--F);font-size:clamp(13px,1.15vw,15px);color:var(--charcoal);line-height:1.75}
+
+/* ══ S3 ROI ══ */
+.s3-body{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.s3-row{display:flex;gap:14px;flex:1;min-height:0}
+.s3-card{flex:1;padding:12px 16px}
+.s3-card-title{font-family:var(--F);font-size:clamp(13px,1.35vw,16px);font-weight:700;color:var(--charcoal);margin-bottom:10px}
+.s3-blind-item{font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.s3-roi-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-bottom:6px;border-radius:6px}
+.s3-roi-row.mid{background:var(--olive);color:white}
+.s3-roi-row.lo{background:rgba(163,180,150,.35)}
+.s3-roi-row.hi{background:rgba(92,107,82,.35)}
+.s3-roi-cov{font-family:var(--F);font-size:clamp(11px,1vw,13px)}
+.s3-roi-val{font-family:var(--F);font-size:clamp(12px,1.1vw,15px);font-weight:700}
+.s3-action{padding:16px 20px;display:flex;align-items:center;gap:24px}
+.s3-action-tag{font-family:var(--F);font-size:clamp(12px,1.2vw,15px);font-weight:700;color:var(--olive);min-width:60px}
+.s3-action-txt{font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.7}
+
+/* ══ S4 LIFECYCLE ══ */
+.s4-body{flex:1;display:flex;gap:14px;min-height:0}
+.s4-chart-wrap{flex:2.2;display:flex;flex-direction:column;min-height:0}
+.s4-bars{flex:1;display:flex;align-items:flex-end;gap:5%;padding-bottom:0;min-height:0}
+.s4-bar-group{display:flex;flex-direction:column;align-items:center;flex:1;height:100%}
+.s4-bar-spacer{flex:1}
+.s4-bar-val{font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:var(--charcoal);margin-bottom:5px;white-space:nowrap}
+.s4-bar{width:55%;border-radius:3px 3px 0 0;min-height:4px}
+.s4-bar-lbl{font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:var(--charcoal);margin-top:8px}
+.s4-bar-cnt{font-family:var(--F);font-size:clamp(9px,.9vw,12px);color:var(--muted);margin-top:3px}
+.s4-baseline{height:2px;background:var(--charcoal);flex-shrink:0}
+.s4-insight{flex:1;display:flex;flex-direction:column;padding:14px 16px;min-height:0}
+.s4-bignum{font-family:var(--F);font-size:clamp(48px,7.5vw,76px);font-weight:900;color:var(--olive);text-align:center;line-height:1;margin-bottom:8px}
+.s4-desc{font-family:var(--F);font-size:clamp(9px,1vw,13px);color:var(--charcoal);text-align:center;line-height:1.6;margin-bottom:10px}
+.s4-divhr{border:none;border-top:1px solid var(--accent);margin:8px 0 14px}
+.s4-tip{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
+.s4-tip-icon{width:26px;height:26px;border-radius:6px;background:rgba(122,140,110,.45);display:flex;align-items:center;justify-content:center;font-size:12px;color:white;font-weight:700;flex-shrink:0}
+.s4-tip-txt{font-family:var(--F);font-size:clamp(9px,.95vw,12px);color:var(--charcoal);line-height:1.65}
+
+/* ══ S5 AUDIENCE ══ */
+.s5-left{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;flex:1;min-height:0}
+.s5-pcard{padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s5-icon{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}
+.s5-val{font-family:var(--F);font-size:clamp(20px,2.5vw,28px);font-weight:700;color:var(--olive)}
+.s5-ptitle{font-family:var(--F);font-size:clamp(11px,1.1vw,13px);font-weight:700;color:var(--charcoal);margin-top:4px}
+.s5-sub{font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted)}
+.s5-right-wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.s5-right{flex:1;padding:12px 16px;display:flex;flex-direction:column;min-height:0}
+.s5-rtitle{font-family:var(--F);font-size:clamp(13px,1.35vw,16px);font-weight:700;color:var(--charcoal);margin-bottom:6px}
+.s5-legend{display:flex;gap:20px;margin-bottom:10px;flex-shrink:0}
+.s5-legend-item{display:flex;align-items:center;gap:5px;font-family:var(--F);font-size:clamp(11px,1vw,13px);color:var(--muted)}
+.s5-dot{width:10px;height:8px;border-radius:1px;flex-shrink:0}
+.s5-brands{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.s5-brand-row{display:flex;align-items:center;gap:8px}
+.s5-brand-name{font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);min-width:50px}
+.s5-bar-wrap{flex:1;display:flex;flex-direction:column;gap:2px}
+.s5-bar-label{font-family:var(--F);font-size:clamp(9px,.85vw,10.5px);color:var(--muted)}
+.s5-bar-fill{height:7px;border-radius:2px}
+.s5-flag{font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted);min-width:68px;text-align:right}
+.s5-cta{background:var(--olive);padding:8px 18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:0 0 10px 10px}
+.s5-cta-txt{font-family:var(--F);font-size:clamp(11px,1.1vw,13px);font-weight:700;color:white}
+
+/* ══ S6 SEARCH ══ */
+.s6-col{flex:1;display:flex;flex-direction:column;padding:12px 16px;min-height:0}
+.s6-stitle{font-family:var(--F);font-size:clamp(13px,1.35vw,16px);font-weight:700;color:var(--charcoal);margin-bottom:8px;flex-shrink:0}
+.s6-sub{font-family:var(--F);font-size:clamp(10px,.95vw,12px);color:var(--muted);margin-bottom:4px;flex-shrink:0}
+.s6-field{border-radius:6px;padding:8px 12px;margin-bottom:6px;flex-shrink:0}
+.s6-field.hi{background:rgba(163,180,150,.3)}
+.s6-field.key{background:rgba(122,140,110,.3)}
+.s6-field-name{font-family:var(--F);font-size:clamp(12px,1.15vw,14px);font-weight:700;color:var(--charcoal)}
+.s6-field-stats{display:flex;gap:20px;margin-top:5px}
+.s6-field-stat{font-family:var(--F);font-size:clamp(10px,.95vw,12px);color:var(--charcoal)}
+.s6-field-stat b{color:var(--olive)}
+.s6-divlbl{font-family:var(--F);font-size:clamp(10px,.95vw,12px);color:var(--muted);margin:10px 0 6px;flex-shrink:0}
+.s6-words{display:flex;flex-direction:column;gap:8px}
+.s6-word-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(122,140,110,.15);border-radius:4px;margin:0}
+.s6-word{font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);color:var(--charcoal)}
+.s6-rate{font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:700;color:var(--olive)}
+.s6-accs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:0}
+.s6-acc-row{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:6px}
+.s6-acc-row.hot{background:rgba(122,140,110,.25)}
+.s6-acc-name{font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);font-weight:700;color:var(--charcoal)}
+.s6-acc-name.hot{color:var(--oliveD)}
+.s6-acc-sub{font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted);margin-top:1px}
+.s6-acc-rate{font-family:var(--F);font-size:clamp(13px,1.3vw,15px);font-weight:700;color:var(--olive)}
+.s6-acc-act{font-family:var(--F);font-size:clamp(10px,.95vw,12px);color:var(--muted);min-width:50px;text-align:right}
+
+/* ══ S7 COMPETITOR ══ */
+.s7-body{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.s7-badge{position:absolute;top:52px;right:4%;background:rgba(122,140,110,.12);border:1px solid rgba(122,140,110,.3);border-left:4px solid var(--olive);padding:8px 14px;border-radius:6px}
+.s7-badge-lbl{font-family:var(--F);font-size:9px;color:var(--muted)}
+.s7-badge-val{font-family:var(--F);font-size:15px;font-weight:700;color:var(--olive);margin-top:3px}
+.s7-tables{display:flex;gap:12px;flex:1;min-height:0}
+.s7-tbl{flex:1;padding:10px 12px;display:flex;flex-direction:column}
+.s7-ttitle{font-family:var(--F);font-size:clamp(12px,1.2vw,15px);font-weight:700;color:var(--charcoal);margin-bottom:8px;flex-shrink:0}
+table.s7{width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(9px,.9vw,11.5px);flex:1}
+table.s7 th{padding:6px 8px;font-weight:700;color:white;text-align:center}
+table.s7 th.la{text-align:left}
+table.s7 td{padding:6px 8px;border:1px solid var(--creamD);color:var(--charcoal)}
+table.s7 td.c{text-align:center}
+table.s7 tr.hl td{background:rgba(122,140,110,.15);color:var(--oliveD)}
+table.s7 tr.hl td:first-child{font-weight:700}
+table.s7 tr.iogo td{background:rgba(200,184,154,.2)}
+.s7-strat{padding:12px 16px;flex-shrink:0}
+.s7-strat-inner{display:flex;gap:24px}
+.s7-strat-title{font-family:var(--F);font-size:clamp(12px,1.2vw,15px);font-weight:700;color:var(--charcoal);margin-bottom:10px}
+.s7-strat-col{flex:1}
+.s7-strat-div{width:1px;background:var(--creamD)}
+.s7-phase{font-family:var(--F);font-size:clamp(11px,1.1vw,13px);font-weight:700;color:var(--olive);margin-bottom:6px}
+.s7-tip{font-family:var(--F);font-size:clamp(10px,1vw,12.5px);color:var(--charcoal);margin-bottom:5px}
+
+/* ══ S8 ACTION ══ */
+.s8-cards{flex:1;display:flex;gap:14px;min-height:0}
+.s8-card{flex:1;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.84);border:1.4px solid rgba(255,255,255,.65);box-shadow:0 5px 20px rgba(0,0,0,.1)}
+.s8-header{padding:14px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.s8-p0{background:var(--oliveD)}.s8-p1{background:var(--olive)}.s8-p2{background:var(--oliveL)}
+.s8-level{font-family:var(--F);font-size:clamp(24px,3vw,32px);font-weight:900;color:white}
+.s8-label{font-family:var(--F);font-size:clamp(12px,1.2vw,15px);font-weight:700;color:white}
+.s8-timing{font-family:var(--F);font-size:clamp(10px,1vw,12px);color:rgba(255,255,255,.6);margin-top:2px}
+.s8-items{flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.s8-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;flex:1}
+.s8-item.p0{background:rgba(92,107,82,.1);border:1px solid rgba(92,107,82,.18)}
+.s8-item.p1{background:rgba(122,140,110,.1);border:1px solid rgba(122,140,110,.18)}
+.s8-item.p2{background:rgba(163,180,150,.12);border:1px solid rgba(163,180,150,.22)}
+.s8-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--F);font-size:12px;font-weight:700;color:white;flex-shrink:0;margin-top:1px}
+.s8-num.p0{background:rgba(92,107,82,.65)}.s8-num.p1{background:rgba(122,140,110,.65)}.s8-num.p2{background:rgba(163,180,150,.65)}
+.s8-txt{font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.65}
+
+/* ══ S9 ENDING ══ */
+.s9-inner{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.s9-watermark{position:absolute;font-size:clamp(80px,18vw,200px);font-weight:900;color:rgba(255,255,255,.055);letter-spacing:.3em;font-family:var(--F);white-space:nowrap;pointer-events:none}
+.s9-card{width:50%;padding:36px 48px;text-align:center;position:relative;z-index:2}
+.s9-headline{font-family:var(--F);font-size:clamp(20px,2.8vw,30px);font-weight:700;color:var(--charcoal);margin-bottom:16px}
+.s9-div{width:55%;height:1px;background:var(--accent);margin:0 auto 14px}
+.s9-step{font-family:var(--F);font-size:clamp(13px,1.4vw,16px);color:var(--charcoal);padding:9px 14px;text-align:left;line-height:1.6}
+.s9-step span{color:var(--olive);font-weight:700;margin-right:10px}
+.s9-div2{width:55%;height:1px;background:var(--accent);margin:14px auto 12px}
+.s9-brand{font-family:var(--F);font-size:clamp(11px,1.1vw,13px);color:var(--muted)}
+.s9-date{font-family:var(--F);font-size:clamp(10px,.95vw,12px);color:var(--muted);margin-top:4px}
+
+.reveal .progress{color:var(--olive)}
+.reveal .controls{color:var(--olive)}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ══ S1 COVER ══ -->
+<section>
+<div class="slide-inner bg-dark">
+  <div class="top-bar accent"></div>
+  <div class="s1-inner">
+    <div class="s1-watermark">LAAND</div>
+    <div class="s1-card glass">
+      <div class="s1-logo">LAAND</div>
+      <div class="s1-sub">V I N T A G E</div>
+      <div class="s1-div"></div>
+      <div class="s1-title">小红书投放复盘报告</div>
+      <div class="s1-period">2025.08 — 2026.01</div>
+      <div class="s1-stats">
+        <div><div class="s1-stat-val">189.8万</div><div class="s1-stat-lbl">总消耗</div></div>
+        <div><div class="s1-stat-val">573万+</div><div class="s1-stat-lbl">触达UV</div></div>
+        <div><div class="s1-stat-val">2,481人</div><div class="s1-stat-lbl">全口径成交</div></div>
+        <div><div class="s1-stat-val">~4.4</div><div class="s1-stat-lbl">真实ROI估算</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer dark">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ TOC 目录 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">— / —</div>
+  <div class="slide-head" style="padding-left:230px"><h2>报告结构</h2><p>LAAND VTG × 小红书投放复盘报告 2025.8–2026.1</p></div>
+  <div class="slide-body" style="gap:14px;padding:0 2%;align-items:stretch">
+    <!-- 列1：回传数据 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:0;min-height:0;border-radius:10px;overflow:hidden">
+      <div style="padding:12px 16px;background:var(--oliveD);flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.15vw,14px);font-weight:900;color:white">一、回传数据综合解析</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;background:rgba(122,140,110,.07);padding:10px 14px;gap:8px">
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">ROI 真相</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">系统显示0 ≠ 没有成交，回传缺口导致严重低估</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">笔记生命周期分析</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">86%成交来自3个月以上老笔记，Top笔记数据一览</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">全域转化总结</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">搜索竞价触达仅2.8万UV，与品牌词搜索量严重不匹配</div>
+        </div>
+        <div style="padding:8px 12px;background:rgba(122,140,110,.15);border-radius:7px;text-align:center;flex-shrink:0">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--oliveD)">→ 打通回传 · 开启搜索</div>
+        </div>
+      </div>
+    </div>
+    <!-- 列2：IDEA联动（先讲情况再讲问题） -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:0;min-height:0;border-radius:10px;overflow:hidden">
+      <div style="padding:12px 16px;background:var(--oliveD);flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.15vw,14px);font-weight:900;color:white">二、IDEA 联动分析</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;background:rgba(122,140,110,.07);padding:10px 14px;gap:8px">
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">IDEA 联动分析（谁在看）</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">女性85.8%，高消费TGI 355，BV偏好TGI 8929</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">受众画像 × 品牌内容错配（问题）</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">BV是第一偏好却只占6.4%，香奈儿严重过剩</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">内容优化方向</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">BV扩容 · 珠宝配饰试水 · 搭配类视频新增</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">KOS账号效率分析</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">鸿大yoyo转化率0.30%，是主号15倍，严重低配</div>
+        </div>
+        <div style="padding:8px 12px;background:rgba(122,140,110,.15);border-radius:7px;text-align:center;flex-shrink:0">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--oliveD)">→ BV扩容 · 加投yoyo</div>
+        </div>
+      </div>
+    </div>
+    <!-- 列3：场域+上海+优先级 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:0;min-height:0;border-radius:10px;overflow:hidden">
+      <div style="padding:12px 16px;background:var(--oliveD);flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.15vw,14px);font-weight:900;color:white">三、场域投放分析</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;background:rgba(122,140,110,.07);padding:10px 14px;gap:8px">
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">搜索场域 × 账号矩阵</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">搜索成交率4%，是发现流200倍，预算仅1%</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">场域流量与搜索词布局</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">P0回收词+品牌词 · 三层计划结构(30/50/20%)</div>
+        </div>
+        <div style="padding:10px 12px;background:white;border-radius:7px;border-left:3px solid var(--olive);flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:700;color:var(--charcoal);margin-bottom:3px">市场拓展方向（上海阵地）</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:var(--muted)">LAAND开口成本全场最低，上海扩量空间巨大</div>
+        </div>
+        <div style="padding:10px 12px;background:linear-gradient(135deg,var(--oliveD),var(--olive));border-radius:7px;flex-shrink:0">
+          <div style="font-family:var(--F);font-size:clamp(10px,.95vw,12px);font-weight:900;color:white;margin-bottom:3px">综合行动优先级</div>
+          <div style="font-family:var(--F);font-size:clamp(9px,.85vw,11px);color:rgba(255,255,255,.8)">P0打通回传+搜索 · P1内容+账号+上海 · P2品类</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S2 五大结论 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">01 / 12</div>
+  <div class="slide-head"><h2>五大核心结论</h2><p>本次复盘最重要的五件事</p></div>
+  <div class="slide-body">
+    <div class="s2-grid">
+      <div class="s2-row">
+        <div class="glass s2-card" style="flex:1"><div class="s2-num">01</div><div class="s2-bar"></div><div class="s2-title">ROI 被系统严重低估</div><div class="s2-desc">回传未打通，系统显示ROI=0，真实ROI估算达 <b style="color:var(--olive);font-size:1.15em">~4.4</b>，打通回传是<b style="color:#c0392b">P0行动</b></div><div style="margin-top:16px;padding:12px 16px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)"><div style="display:flex;gap:24px"><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">0</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">系统显示ROI</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">~4.4</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">真实估算ROI</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">30%</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">回传覆盖率假设</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:#c0392b">P0</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">立即行动</div></div></div></div><div style="flex:1"></div><div style="font-family:var(--F);font-size:clamp(28px,5vw,42px);font-weight:900;color:rgba(122,140,110,.07);text-align:right;line-height:1;margin-top:auto">~4.4<br><span style="font-size:.4em;font-weight:400">真实ROI</span></div></div>
+        <div class="glass s2-card" style="flex:1"><div class="s2-num">02</div><div class="s2-bar"></div><div class="s2-title">成交高峰在发布3个月后</div><div class="s2-desc"><b style="color:var(--olive);font-size:1.1em">86%</b>成交来自<b style="color:var(--olive)">3个月以上</b>老笔记，停止用30天ROI评判投放效果</div><div style="margin-top:16px;padding:12px 16px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)"><div style="display:flex;gap:24px"><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">86%</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">成交来自老笔记</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">3mo+</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">成交高峰周期</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">9.4×</div><div style="font-family:var(--F);font-size:11px;color:var(--muted)">老笔记效率倍数</div></div></div></div><div style="flex:1"></div><div style="font-family:var(--F);font-size:clamp(28px,5vw,42px);font-weight:900;color:rgba(122,140,110,.07);text-align:right;line-height:1;margin-top:auto">9.4×<br><span style="font-size:.4em;font-weight:400">老笔记效率</span></div></div>
+      </div>
+      <div class="s2-row">
+        <div class="glass s2-card" style="flex:1"><div class="s2-num">03</div><div class="s2-bar"></div><div class="s2-title">BV内容严重低配</div><div class="s2-desc">受众品牌偏好<b style="color:var(--olive)">BV排第1</b>（TGI <b style="color:var(--olive);font-size:1.1em">8929</b>），但内容占比仅<b style="color:#c0392b">6.4%</b>，是最大内容错配</div><div style="margin-top:14px;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive);display:flex;gap:20px"><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">8,929</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">BV品牌TGI</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:#c0392b">6.4%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">内容实际占比</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">↑10×</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">建议提升空间</div></div></div><div style="flex:1"></div><div style="font-family:var(--F);font-size:clamp(22px,4vw,34px);font-weight:900;color:rgba(122,140,110,.07);text-align:right;margin-top:auto">TGI<br>8,929</div></div>
+        <div class="glass s2-card" style="flex:1"><div class="s2-num">04</div><div class="s2-bar"></div><div class="s2-title">搜索场域几乎空白</div><div class="s2-desc">回收词成交率高达<b style="color:var(--olive);font-size:1.1em">4%</b>，发现流仅0.02%，搜索预算不足1%但效率差<b style="color:var(--olive);font-size:1.1em">200倍</b></div><div style="margin-top:14px;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive);display:flex;gap:20px"><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">4%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">搜索词成交率</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--muted)">0.02%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">全站发现流均值</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">200×</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">效率差距</div></div></div><div style="flex:1"></div><div style="font-family:var(--F);font-size:clamp(22px,4vw,34px);font-weight:900;color:rgba(122,140,110,.07);text-align:right;margin-top:auto">200×<br><span style="font-size:.45em;font-weight:400">效率差距</span></div></div>
+        <div class="glass s2-card" style="flex:1"><div class="s2-num">05</div><div class="s2-bar"></div><div class="s2-title">鸿大yoyo严重低配</div><div class="s2-desc">转化率<b style="color:var(--olive);font-size:1.1em">0.30%</b>是主号<b style="color:var(--olive);font-size:1.1em">15倍</b>，回收专向账号精准度最高，却几乎没有预算</div><div style="margin-top:14px;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive);display:flex;gap:20px"><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">0.30%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">yoyo转化率</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--muted)">0.02%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">主号转化率</div></div><div style="text-align:center"><div style="font-family:var(--F);font-size:20px;font-weight:900;color:var(--olive)">15×</div><div style="font-family:var(--F);font-size:10px;color:var(--muted)">精准度差距</div></div></div><div style="flex:1"></div><div style="font-family:var(--F);font-size:clamp(22px,4vw,34px);font-weight:900;color:rgba(122,140,110,.07);text-align:right;margin-top:auto">15×<br><span style="font-size:.45em;font-weight:400">主号转化率</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S3 ROI真相 ══ -->
+<section>
+<div class="slide-inner bg-dark">
+  <div class="top-bar accent"></div>
+  <div class="corner-tl dark"></div><div class="corner-br dark"></div>
+  <div class="logo dark"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num dark">02 / 12</div>
+  <div class="slide-head full"><h2 class="dark">ROI 真相</h2><p class="dark">统计周期消耗 189.8万 · 系统显示ROI = 0 · 真实估算ROI ~4.4</p></div>
+  <div class="slide-body">
+    <div class="s3-body">
+      <!-- 上行：指标表 + ROI估算 -->
+      <div class="s3-row">
+        <!-- 左：核心指标表 -->
+        <div class="glass s3-card" style="flex:1.1;display:flex;flex-direction:column">
+          <div class="s3-card-title">后台呈现的关键数据</div>
+          <!-- 表格 -->
+          <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(11px,1vw,13px)">
+            <div style="display:table-row;background:rgba(122,140,110,.18)">
+              <div style="display:table-cell;padding:6px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2)">指标</div>
+              <div style="display:table-cell;padding:6px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2);text-align:right">数值</div>
+              <div style="display:table-cell;padding:6px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2)">说明</div>
+            </div>
+            <div style="display:table-row">
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">总消耗</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--olive)">189.8万</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">2025.8–2026.1</div>
+            </div>
+            <div style="display:table-row;background:rgba(200,56,56,.05)">
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">实付总金额（系统回传）</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:#c0392b">0 元</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">回传未打通，系统不知道成交额</div>
+            </div>
+            <div style="display:table-row;background:rgba(200,56,56,.05)">
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">系统显示 ROI</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:#c0392b">0</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">假数字，不代表真实投放效率</div>
+            </div>
+            <div style="display:table-row">
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">可归因成交 UV</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--olive)">1,154 人</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">系统能追踪到的成交用户</div>
+            </div>
+            <div style="display:table-row">
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">未归因成交 UV</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--charcoal)">1,327 人</div>
+              <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">有成交但系统追踪不到</div>
+            </div>
+            <div style="display:table-row;background:rgba(122,140,110,.1)">
+              <div style="display:table-cell;padding:6px 8px;font-weight:700">可归因占比</div>
+              <div style="display:table-cell;padding:6px 8px;text-align:right;font-weight:700;color:#c0392b">46.5%</div>
+              <div style="display:table-cell;padding:6px 8px;color:var(--muted)">超过一半成交来自未归因</div>
+            </div>
+          </div>
+          <!-- 红色警示条 -->
+          <div style="margin-top:12px;display:flex;gap:10px">
+              <div style="flex:1;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;text-align:center">
+                <div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">2,481</div>
+                <div style="font-family:var(--F);font-size:11px;color:var(--muted);margin-top:3px">全口径成交人数</div>
+                <div style="font-family:var(--F);font-size:10px;color:var(--muted)">(1,154+1,327)</div>
+              </div>
+              <div style="flex:1;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;text-align:center">
+                <div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">~1万</div>
+                <div style="font-family:var(--F);font-size:11px;color:var(--muted);margin-top:3px">估算客单价</div>
+                <div style="font-family:var(--F);font-size:10px;color:var(--muted)">奢品私信成交均值</div>
+              </div>
+              <div style="flex:1;padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;text-align:center">
+                <div style="font-family:var(--F);font-size:22px;font-weight:900;color:var(--olive)">~4.4</div>
+                <div style="font-family:var(--F);font-size:11px;color:var(--muted);margin-top:3px">修正后ROI</div>
+                <div style="font-family:var(--F);font-size:10px;color:var(--muted)">30%回传覆盖基准</div>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding-top:10px"><div style="padding:8px 12px;background:rgba(192,57,43,.1);border-radius:6px;border-left:3px solid #c0392b;font-family:var(--F);font-size:clamp(11px,1vw,12.5px);color:var(--charcoal);line-height:1.6">
+            ❗ <b>ROI=0 不是因为没成交</b>，是因为「成交金额」从未回传给聚光系统。每一笔私信成交后，系统都不知道这笔订单的金额。
+          </div></div>
+        </div>
+        <!-- 右：ROI估算 + 为什么未归因 -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0">
+          <div class="glass s3-card" style="flex:0 0 auto">
+            <div class="s3-card-title">回传覆盖率修正下的真实ROI</div>
+            <div class="s3-roi-row lo"><div class="s3-roi-cov">50% 覆盖率</div><div style="font-family:var(--F);font-size:11px;color:var(--charcoal)">GMV ≈ 4,962万</div><div class="s3-roi-val">ROI ~2.6</div></div>
+            <div class="s3-roi-row mid"><div class="s3-roi-cov" style="color:white">30% 覆盖率 · 保守基准</div><div style="font-family:var(--F);font-size:11px;color:rgba(255,255,255,.8)">GMV ≈ 8,270万</div><div class="s3-roi-val" style="color:white">ROI ~4.4</div></div>
+            <div class="s3-roi-row hi"><div class="s3-roi-cov">20% 覆盖率</div><div style="font-family:var(--F);font-size:11px;color:var(--charcoal)">GMV ≈ 1.24亿</div><div class="s3-roi-val">ROI ~6.5</div></div>
+          </div>
+          <div class="glass s3-card" style="flex:1">
+            <div class="s3-card-title">「未归因」成交的含义</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1vw,13px);color:var(--charcoal);line-height:1.75">
+              用户决策路径通常是：<br>
+              <b style="color:var(--olive)">看笔记 → 搜索 → 关注 → 几天后私信</b><br><br>
+              最初的广告触达可能发生在 <b>7–14天前</b>，超出归因窗口就变成「未归因」。
+            </div>
+            <div style="margin-top:auto;padding-top:10px"><div style="padding:8px 12px;background:rgba(122,140,110,.1);border-radius:6px;font-family:var(--F);font-size:clamp(11px,1vw,12.5px);color:var(--charcoal);line-height:1.6">
+              💡 <b>启示：</b>强化私信承接SOP<br>广告触达 → 48h主动私信 → 7天跟进报价 → 30天成交追踪<br>把未归因成交率从 <b style="color:#c0392b">53.5%</b> 压缩至 <b style="color:var(--olive)">30%</b> 以内
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <!-- 底部P0行动 -->
+      <div class="glass s3-action">
+        <div style="border-left:4px solid var(--accent);padding-left:14px;min-width:90px;flex-shrink:0">
+          <div class="s3-action-tag">P0 行动</div>
+          <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,15px);font-weight:700;color:var(--charcoal);margin-top:4px">打通私信成交回传</div>
+        </div>
+        <div class="s3-action-txt">聚光后台 → 工具 → 转化追踪 → 新建「私信成交」目标 → 配置成交金额回传<br>打通后系统才能看见真实ROI，定向优化精准度大幅提升，预计效果提升 <b style="color:var(--olive)">30%+</b></div>
+        <div style="margin-left:auto;font-family:var(--F);font-size:clamp(36px,6vw,52px);font-weight:900;color:rgba(163,180,150,.4);line-height:1;text-align:right;flex-shrink:0">~4.4<br><span style="font-size:.3em;font-weight:400;color:rgba(163,180,150,.35)">真实ROI</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer dark">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S4 笔记生命周期 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">03 / 12</div>
+  <div class="slide-head"><h2>笔记生命周期分析</h2><p>成交高峰在发布 3 个月后 — 停止用短期ROI衡量投放效果</p></div>
+  <div class="slide-body">
+    <div class="s4-body">
+      <!-- 柱状图 -->
+      <div class="s4-chart-wrap">
+        <div class="s4-bars">
+          <div class="s4-bar-group">
+            <div class="s4-bar-spacer"></div>
+            <div class="s4-bar-val">5.3人/篇</div>
+            <div class="s4-bar" style="height:9%;background:var(--oliveL)"></div>
+            <div class="s4-bar-lbl">0–30天</div>
+            <div class="s4-bar-cnt">274成交</div>
+          </div>
+          <div class="s4-bar-group">
+            <div class="s4-bar-spacer"></div>
+            <div class="s4-bar-val">17.5人/篇</div>
+            <div class="s4-bar" style="height:30%;background:var(--oliveL)"></div>
+            <div class="s4-bar-lbl">31–90天</div>
+            <div class="s4-bar-cnt">2,246成交</div>
+          </div>
+          <div class="s4-bar-group">
+            <div class="s4-bar-spacer"></div>
+            <div class="s4-bar-val">39.9人/篇</div>
+            <div class="s4-bar" style="height:68%;background:var(--olive)"></div>
+            <div class="s4-bar-lbl">91–180天</div>
+            <div class="s4-bar-cnt">6,866成交</div>
+          </div>
+          <div class="s4-bar-group">
+            <div class="s4-bar-spacer"></div>
+            <div class="s4-bar-val">49.9人/篇</div>
+            <div class="s4-bar" style="height:100%;background:var(--oliveD)"></div>
+            <div class="s4-bar-lbl">180天+</div>
+            <div class="s4-bar-cnt">8,479成交</div>
+          </div>
+        </div>
+        <div class="s4-baseline"></div>
+      </div>
+      <!-- insight -->
+      <div class="glass s4-insight">
+        <div class="s4-bignum">9.4×</div>
+        <div class="s4-desc">老笔记（180天+）篇均成交<br>是新笔记的 <b>9.4 倍</b></div>
+        
+        <hr class="s4-divhr" style="margin:10px 0">
+        <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:8px">🏆 成交 Top 10 笔记（全周期）</div>
+        <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(9px,.85vw,11px)">
+          <div style="display:table-row;background:rgba(122,140,110,.15)">
+            <div style="display:table-cell;padding:4px 6px;font-weight:700">标题</div>
+            <div style="display:table-cell;padding:4px 6px;font-weight:700;text-align:right;white-space:nowrap">消耗</div>
+            <div style="display:table-cell;padding:4px 6px;font-weight:700;text-align:right;white-space:nowrap">成交</div>
+            <div style="display:table-cell;padding:4px 6px;font-weight:700;text-align:right;white-space:nowrap">成交率</div>
+          </div>
+          <div style="display:table-row"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">这期6个香奈儿，5个你肯定都第一次见！</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">55.3万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">822</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.02%</div></div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">1w多最值得入手的香奈儿，极限5选1</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">6.2万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">547</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.11%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">放了13年的LV比新款好看多了</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">5.5万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">532</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.12%</div></div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">华侨富婆的香奈儿品味，这都太独特了！</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">3.0万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">525</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.24%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">为什么老钱偏爱这样独特的香奈儿？</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">3.6万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">517</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.19%</div></div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">这一箱竟都是，令人惊叹的稀少款！</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">7.5万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">515</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.12%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">香奈儿最有松弛感的包，女生无法抗拒！</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">2.5万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">439</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.17%</div></div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">我就是收包天赋选手，6个香奈儿5个高稀款</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">3.0万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">390</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.18%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:3px 6px;border-bottom:1px solid rgba(0,0,0,.05)">这就是淘包天赋！稀有款全部拿下</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted);border-bottom:1px solid rgba(0,0,0,.05)">2.5万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD);border-bottom:1px solid rgba(0,0,0,.05)">366</div><div style="display:table-cell;padding:3px 6px;text-align:right;border-bottom:1px solid rgba(0,0,0,.05)">0.15%</div></div>
+          <div style="display:table-row;background:rgba(122,140,110,.1)"><div style="display:table-cell;padding:3px 6px">🌟 我最讨厌的BV二手包</div><div style="display:table-cell;padding:3px 6px;text-align:right;color:var(--muted)">5.4万</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:900;color:var(--oliveD)">314</div><div style="display:table-cell;padding:3px 6px;text-align:right;font-weight:700;color:var(--oliveD)">0.06%</div></div>
+        </div>
+        <div style="font-family:var(--F);font-size:clamp(9px,.82vw,10.5px);color:var(--muted);margin-top:6px">🌟 BV笔记消耗仅5.4万，成交314单——单位成本效率极高，是加投信号</div>
+        <div class="s4-tip"><div class="s4-tip-icon">①</div><div class="s4-tip-txt">用 90 天滚动成交率替代 30 天 ROI 为核心 KPI</div></div>
+        <div class="s4-tip"><div class="s4-tip-icon">②</div><div class="s4-tip-txt">触达 &gt;10 万但低成交笔记追加预算「二次点火」</div></div>
+        <div class="s4-tip"><div class="s4-tip-icon">③</div><div class="s4-tip-txt">长效爆款维持基础消耗，不因短期下滑轻易暂停</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S_IDEA IDEA分析 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">05 / 12</div>
+  <div class="slide-head"><h2>IDEA 联动分析</h2><p>2.1 核心受众画像 — 人口基础 · 设备信号 · 内容偏好 · 人群标签</p></div>
+  <div class="slide-body" style="gap:10px">
+    <!-- 左侧：人口基础 + 设备信号 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:1;display:flex;flex-direction:column">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">人口基础</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            女性 <b style="color:var(--olive)">85.8%</b>（TGI 130）
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            31–40岁为主（TGI 159–171），41岁以上也占 <b>28%</b>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            已婚 <b style="color:var(--olive)">69%</b>（TGI 181）
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            有房有车 <b style="color:var(--olive)">87.8%</b>（TGI 152–154）
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            高消费用户 <b style="color:var(--olive)">64.7%</b>（TGI <b style="color:var(--olive)">355</b>）
+          </div>
+        </div>
+        <!-- 摘要数据条 -->
+        <div style="margin-top:auto;padding-top:12px;display:flex;gap:8px">
+          <div style="flex:1;padding:8px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center"><div style="font-family:var(--F);font-size:18px;font-weight:900;color:var(--olive)">85.8%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">女性</div></div>
+          <div style="flex:1;padding:8px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center"><div style="font-family:var(--F);font-size:18px;font-weight:900;color:var(--olive)">69%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">已婚</div></div>
+          <div style="flex:1;padding:8px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center"><div style="font-family:var(--F);font-size:18px;font-weight:900;color:var(--olive)">64.7%</div><div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">高消费</div></div>
+          <div style="flex:1;padding:8px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center"><div style="font-family:var(--F);font-size:18px;font-weight:900;color:var(--olive)">TGI<br>355</div><div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">消费指数</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:14px 18px;flex:0 0 auto">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">设备信号</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            8000元以上手机占 <b style="color:var(--olive)">56%</b>（TGI <b style="color:var(--olive)">311</b>）
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--olive);flex-shrink:0"></div>
+            典型高净值用户设备特征
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右侧：内容偏好 + 人群标签 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:1;background:rgba(220,215,245,.25);display:flex;flex-direction:column">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #9b8ec4">内容偏好</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:6px;height:6px;border-radius:50%;background:#9b8ec4;flex-shrink:0"></div>时尚-箱包</div>
+            <div style="font-weight:900;color:#6b5ea8;font-size:1.1em">TGI 2,035 <span style="font-size:.8em;font-weight:400;color:var(--muted)">极强</span></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:6px;height:6px;border-radius:50%;background:#9b8ec4;flex-shrink:0"></div>时尚-箱包-单肩包</div>
+            <div style="font-weight:700;color:#6b5ea8">TGI 1,639</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:6px;height:6px;border-radius:50%;background:#9b8ec4;flex-shrink:0"></div>时尚-配饰</div>
+            <div style="font-weight:700;color:#6b5ea8">TGI 450</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:6px;height:6px;border-radius:50%;background:#9b8ec4;flex-shrink:0"></div>整体造型</div>
+            <div style="font-weight:700;color:#6b5ea8">TGI 191</div>
+          </div>
+          <div style="margin-top:auto;padding-top:8px"><div style="padding:7px 10px;background:rgba(155,142,196,.12);border-radius:6px;font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--charcoal)">
+            💡 箱包 TGI 高达 <b style="color:#6b5ea8">2035</b>，配饰类内容可搭配珠宝视频内容测试
+          </div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:14px 18px;flex:1;background:rgba(220,215,245,.25)">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #9b8ec4">人群标签</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="padding:8px 12px;background:rgba(155,142,196,.12);border-radius:7px">
+            <div style="font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:#6b5ea8">气场精英</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">TGI 893 · 覆盖 28%</div>
+          </div>
+          <div style="padding:8px 12px;background:rgba(155,142,196,.12);border-radius:7px">
+            <div style="font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:#6b5ea8">优奢享法</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">TGI 727 · 覆盖 69%</div>
+          </div>
+          <div style="padding:8px 12px;background:rgba(155,142,196,.12);border-radius:7px">
+            <div style="font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:#6b5ea8">居家策展人</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">TGI 773 · 覆盖 43%</div>
+          </div>
+          <div style="padding:8px 12px;background:rgba(155,142,196,.12);border-radius:7px">
+            <div style="font-family:var(--F);font-size:clamp(12px,1.1vw,14px);font-weight:700;color:#6b5ea8">身心觉察师</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">TGI 787 · 覆盖 32%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+
+<!-- ══ S5 受众画像 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">04 / 12</div>
+  <div class="slide-head"><h2>受众画像 × 内容错配</h2><p>你的用户最爱 BV，但内容预算只给了 6.4%</p></div>
+  <div class="slide-body">
+    <!-- 左侧6格 -->
+    <div class="s5-left">
+      <div class="glass s5-pcard"><div class="s5-icon">👩</div><div class="s5-val">85.8%</div><div class="s5-ptitle">女性为主</div><div class="s5-sub">TGI 130</div></div>
+      <div class="glass s5-pcard"><div class="s5-icon">💍</div><div class="s5-val">69%</div><div class="s5-ptitle">已婚</div><div class="s5-sub">TGI 181</div></div>
+      <div class="glass s5-pcard"><div class="s5-icon">🏠</div><div class="s5-val">87.8%</div><div class="s5-ptitle">有房有车</div><div class="s5-sub">TGI 154</div></div>
+      <div class="glass s5-pcard"><div class="s5-icon">💰</div><div class="s5-val">64.7%</div><div class="s5-ptitle">高消费人群</div><div class="s5-sub">TGI 355</div></div>
+      <div class="glass s5-pcard"><div class="s5-icon">📱</div><div class="s5-val">56%</div><div class="s5-ptitle">8K+手机</div><div class="s5-sub">TGI 311</div></div>
+      <div class="glass s5-pcard"><div class="s5-icon">👑</div><div class="s5-val">69%</div><div class="s5-ptitle">优奢享法</div><div class="s5-sub">人群标签</div></div>
+    </div>
+    <!-- 右侧品牌 -->
+    <div class="s5-right-wrap">
+      <div class="glass s5-right">
+        <div class="s5-rtitle">品牌偏好 vs 内容投入</div>
+        <div class="s5-legend">
+          <div class="s5-legend-item"><div class="s5-dot" style="background:var(--olive)"></div>受众品牌偏好 TGI</div>
+          <div class="s5-legend-item"><div class="s5-dot" style="background:var(--accent)"></div>内容消耗占比</div>
+        </div>
+        <div class="s5-brands">
+          <div class="s5-brand-row"><div class="s5-brand-name" style="color:var(--oliveD);font-weight:900">BV</div><div class="s5-bar-wrap"><div class="s5-bar-label">TGI 8,929</div><div class="s5-bar-fill" style="width:100%;background:var(--olive)"></div><div class="s5-bar-label">消耗 6.4%</div><div class="s5-bar-fill" style="width:6.4%;background:var(--accent)"></div></div><div class="s5-flag">❌ 严重低配</div></div>
+          <div class="s5-brand-row"><div class="s5-brand-name">CELINE</div><div class="s5-bar-wrap"><div class="s5-bar-label">TGI 2,300</div><div class="s5-bar-fill" style="width:25.8%;background:rgba(122,140,110,.5)"></div><div class="s5-bar-label">消耗 0.5%</div><div class="s5-bar-fill" style="width:0.5%;background:rgba(200,184,154,.6)"></div></div><div class="s5-flag">❌ 几乎缺席</div></div>
+          <div class="s5-brand-row"><div class="s5-brand-name">爱马仕</div><div class="s5-bar-wrap"><div class="s5-bar-label">TGI 1,654</div><div class="s5-bar-fill" style="width:18.5%;background:rgba(122,140,110,.5)"></div><div class="s5-bar-label">消耗 3.0%</div><div class="s5-bar-fill" style="width:3%;background:rgba(200,184,154,.6)"></div></div><div class="s5-flag">⚠️ 偏低</div></div>
+          <div class="s5-brand-row"><div class="s5-brand-name">LV</div><div class="s5-bar-wrap"><div class="s5-bar-label">TGI 2,020</div><div class="s5-bar-fill" style="width:22.6%;background:rgba(122,140,110,.5)"></div><div class="s5-bar-label">消耗 15.5%</div><div class="s5-bar-fill" style="width:15.5%;background:rgba(200,184,154,.6)"></div></div><div class="s5-flag">✅ 基本匹配</div></div>
+          <div class="s5-brand-row"><div class="s5-brand-name">香奈儿</div><div class="s5-bar-wrap"><div class="s5-bar-label">TGI 900</div><div class="s5-bar-fill" style="width:10%;background:rgba(122,140,110,.4)"></div><div class="s5-bar-label">消耗 50.8%</div><div class="s5-bar-fill" style="width:50.8%;background:var(--accent)"></div></div><div class="s5-flag">⚠️ 过度集中</div></div>
+        </div>
+      </div>
+      <div class="s5-cta"><div class="s5-cta-txt">🎯 BV 内容目标：6.4% → 15–20%</div></div>
+      <!-- 全域转化总结表 -->
+      <div class="glass" style="margin-top:10px;padding:12px 16px;border-radius:10px">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:8px">1.3 全域转化总结</div>
+        <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(10px,.95vw,12px)">
+          <div style="display:table-row;background:rgba(122,140,110,.15)">
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2)">触达渠道</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2);text-align:right">触达UV</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2);text-align:right">流转率</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--charcoal);border-bottom:1px solid rgba(122,140,110,.2)">备注</div>
+          </div>
+          <div style="display:table-row">
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05)">全站智投</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--olive)">565.2万</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;color:var(--muted)">未回传</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">主要消耗渠道</div>
+          </div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)">
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05)">信息流竞价</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--olive)">45.7万</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;color:var(--muted)">未回传</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">—</div>
+          </div>
+          <div style="display:table-row;background:rgba(192,57,43,.06)">
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05)">搜索竞价</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;font-weight:700;color:var(--olive)">2.8万</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);text-align:right;color:var(--muted)">未回传</div>
+            <div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.05);font-weight:700;color:#c0392b">预算极低</div>
+          </div>
+          <div style="display:table-row">
+            <div style="display:table-cell;padding:5px 8px">视频流</div>
+            <div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--olive)">1.7万</div>
+            <div style="display:table-cell;padding:5px 8px;text-align:right;color:var(--muted)">未回传</div>
+            <div style="display:table-cell;padding:5px 8px;color:var(--muted)">—</div>
+          </div>
+        </div>
+        <div style="margin-top:8px;padding:7px 10px;background:rgba(122,140,110,.08);border-radius:5px;font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--charcoal);line-height:1.6">
+          💡 GMV列全为0是回传问题，不代表无成交。搜索场域触达仅<b style="color:#c0392b">2.8万UV</b>，与品牌词搜索量严重不匹配，是明确的<b style="color:#c0392b">预算缺口</b>。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+
+<!-- ══ S_CONTENT 内容优化方向 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">06 / 12</div>
+  <div class="slide-head"><h2>内容优化方向</h2><p>内容策略升级建议（全国投放视角）</p></div>
+  <div class="slide-body" style="gap:10px">
+
+    <!-- 左：BV内容扩容 + 试水珠宝 -->
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:10px;min-height:0">
+
+      <!-- BV内容扩容 -->
+      <div class="glass" style="padding:14px 18px;flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--olive)">
+          <div style="width:28px;height:28px;border-radius:6px;background:var(--olive);display:flex;align-items:center;justify-content:center;font-family:var(--F);font-size:13px;font-weight:900;color:white;flex-shrink:0">核心</div>
+          <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:var(--charcoal)">BV 内容扩容</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--olive);flex-shrink:0;margin-top:6px"></div>
+            <div><b>目标：</b>BV笔记从18篇扩大到 <b style="color:var(--olive)">40–50篇</b>，消耗占比提至 <b style="color:var(--olive)">15–20%</b></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--olive);flex-shrink:0;margin-top:6px"></div>
+            <div><b>选题库：</b>hobo各尺寸对比 / 双桥新旧款 / 秋冬编织款 / BV中古稀有款 / BV vs LV档次对比</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:var(--olive);flex-shrink:0;margin-top:6px"></div>
+            <div><b>参考笔记：</b></div>
+          </div>
+        </div>
+        <!-- 参考笔记数据条 -->
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <div style="flex:1;padding:9px 12px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);font-weight:700;color:var(--charcoal)">「我最讨厌的BV二手包」</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">消耗 53,620 · <b style="color:var(--olive)">成交 314</b></div>
+          </div>
+          <div style="flex:1;padding:9px 12px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);font-weight:700;color:var(--charcoal)">「BV爱好者有福了一整箱秋冬王炸」</div>
+            <div style="font-family:var(--F);font-size:clamp(10px,.9vw,11.5px);color:var(--muted);margin-top:3px">消耗 32,991 · <b style="color:var(--olive)">成交 236</b> · 有搜索成交</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 试水珠宝/配饰 -->
+      <div class="glass" style="padding:14px 18px;flex:0 0 auto">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #9b8ec4">
+          <div style="width:28px;height:28px;border-radius:6px;background:#9b8ec4;display:flex;align-items:center;justify-content:center;font-family:var(--F);font-size:11px;font-weight:900;color:white;flex-shrink:0">新品</div>
+          <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:var(--charcoal)">试水珠宝/配饰类搭配内容</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:#9b8ec4;flex-shrink:0;margin-top:6px"></div>
+            <div>IDEA受众 时尚-配饰 TGI <b style="color:#6b5ea8">450</b>，时尚-整体造型 TGI <b style="color:#6b5ea8">191</b></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:#9b8ec4;flex-shrink:0;margin-top:6px"></div>
+            <div>建议做「包包+珠宝搭配」类视频，切入「优奢享法」人群多品类需求，也可顺带布局梵克雅宝、爱马仕配饰等高价商品回收场景</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.6">
+            <div style="width:5px;height:5px;border-radius:50%;background:#9b8ec4;flex-shrink:0;margin-top:6px"></div>
+            <div>参考：「价值十多万的梵克雅宝手链」笔记已有 <b style="color:#6b5ea8">1单成交</b>（TGI验证）</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 右：搭配类视频（新增品类）-->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:1;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--accent)">
+          <div style="width:28px;height:28px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--F);font-size:11px;font-weight:900;color:white;flex-shrink:0">扩</div>
+          <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:var(--charcoal)">搭配类视频（新增品类）</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+          <div style="padding:12px 14px;background:rgba(200,56,56,.06);border-radius:8px;border-left:3px solid #c0392b;flex:1">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:5px">现状问题</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.65">当前内容 <b style="color:#c0392b">95%</b> 是「开箱/拆箱/收包」<b style="color:#c0392b">单一形式</b></div>
+          </div>
+          <div style="padding:12px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive);flex:1">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:5px">优化方向</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.65">增加「包+穿搭场景」「一个包如何搭配不同风格」等内容</div>
+          </div>
+          <div style="padding:12px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive);flex:1">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:5px">双重价值</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal);line-height:1.65">
+              <div style="display:flex;gap:6px;align-items:flex-start;margin-bottom:5px"><div style="flex-shrink:0">①</div><div>更符合受众「时尚-整体造型」内容偏好（TGI 191）</div></div>
+              <div style="display:flex;gap:6px;align-items:flex-start"><div style="flex-shrink:0">②</div><div>有利于站内 <b style="color:var(--olive)">自然流量获取</b>，降低整体获客成本</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- 底部内容结构目标 -->
+        <div style="margin-top:auto;padding-top:12px;display:flex;gap:8px">
+          <div style="flex:1;padding:9px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:15px;font-weight:900;color:var(--olive)">50%+</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">BV内容目标</div>
+          </div>
+          <div style="flex:1;padding:9px 10px;background:rgba(155,142,196,.12);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:15px;font-weight:900;color:#6b5ea8">试水</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">珠宝/配饰搭配</div>
+          </div>
+          <div style="flex:1;padding:9px 10px;background:rgba(200,184,154,.15);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:15px;font-weight:900;color:var(--accent)">新增</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">包+穿搭场景</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+
+<!-- ══ S_KOS KOS账号效率 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">07 / 12</div>
+  <div class="slide-head"><h2>KOS账号效率分析</h2><p>「鸿大yoyo」转化率是主号15倍，被严重低配</p></div>
+  <div class="slide-body" style="gap:10px">
+    <!-- 左：高亮卡 + 预算重分配表 -->
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <!-- 核心结论高亮 -->
+      <div style="padding:16px 20px;background:linear-gradient(135deg,var(--oliveD),var(--olive));border-radius:10px;flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,15px);font-weight:900;color:white;margin-bottom:10px">💡 核心发现：鸿大yoyo被严重低配</div>
+        <div style="display:flex;gap:20px">
+          <div style="text-align:center;flex:1"><div style="font-family:var(--F);font-size:clamp(22px,3vw,32px);font-weight:900;color:white">0.30%</div><div style="font-family:var(--F);font-size:11px;color:rgba(255,255,255,.8);margin-top:4px">鸿大yoyo转化率</div></div>
+          <div style="text-align:center;flex:1"><div style="font-family:var(--F);font-size:clamp(22px,3vw,32px);font-weight:900;color:rgba(255,255,255,.5)">0.02%</div><div style="font-family:var(--F);font-size:11px;color:rgba(255,255,255,.6);margin-top:4px">主号尤费斯转化率</div></div>
+          <div style="text-align:center;flex:1;border-left:1px solid rgba(255,255,255,.3);padding-left:20px"><div style="font-family:var(--F);font-size:clamp(28px,3.5vw,40px);font-weight:900;color:#FFD700">15×</div><div style="font-family:var(--F);font-size:11px;color:rgba(255,255,255,.8);margin-top:4px">精准度差距</div></div>
+        </div>
+      </div>
+      <!-- 预算重分配表 -->
+      <div class="glass" style="padding:14px 18px;flex:1;display:flex;flex-direction:column">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">预算重分配建议</div>
+        <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(10px,.95vw,12px)">
+          <div style="display:table-row;background:rgba(122,140,110,.15)">
+            <div style="display:table-cell;padding:6px 8px;font-weight:700">账号</div>
+            <div style="display:table-cell;padding:6px 8px;font-weight:700">转化率</div>
+            <div style="display:table-cell;padding:6px 8px;font-weight:700">现状</div>
+            <div style="display:table-cell;padding:6px 8px;font-weight:700">建议</div>
+            <div style="display:table-cell;padding:6px 8px;font-weight:700">原因</div>
+          </div>
+          <div style="display:table-row">
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">LAAND VTG尤费斯</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">0.02%</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">消耗最大</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--olive);font-weight:700">维持</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">高触达，带动认知</div>
+          </div>
+          <div style="display:table-row;background:rgba(245,240,232,.5)">
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">iam/二奢尤费斯</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--olive)">0.08–0.10%</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">中等</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--olive);font-weight:700">适度增加</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">性价比高</div>
+          </div>
+          <div style="display:table-row;background:rgba(122,140,110,.1)">
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);font-weight:700;color:var(--oliveD)">🌟 鸿大yoyo</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);font-weight:900;color:var(--oliveD)">0.30%</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:#c0392b;font-weight:700">极少</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:#c0392b;font-weight:900">大幅加投</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);font-weight:700;color:var(--oliveD)">回收链路明星</div>
+          </div>
+          <div style="display:table-row">
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">潘琪/龙哥矩阵</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--olive)">0.16%</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05)">少量</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--olive);font-weight:700">维持/小幅增</div>
+            <div style="display:table-cell;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--muted)">稳定转化</div>
+          </div>
+          <div style="display:table-row;background:rgba(200,56,56,.05)">
+            <div style="display:table-cell;padding:6px 8px">LAAND中古Echoo</div>
+            <div style="display:table-cell;padding:6px 8px;color:var(--muted)">0%</div>
+            <div style="display:table-cell;padding:6px 8px">有触达</div>
+            <div style="display:table-cell;padding:6px 8px;color:#c0392b;font-weight:700">暂停投放</div>
+            <div style="display:table-cell;padding:6px 8px;color:var(--muted)">先优化内容</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：三号协同分析 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:1;display:flex;flex-direction:column">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">主号三号协同分析</div>
+        <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+          <div style="padding:12px 14px;background:rgba(122,140,110,.08);border-radius:8px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:6px">✅ 已成熟的打法</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);color:var(--charcoal);line-height:1.7">主号(尤费斯)承担<b>品牌曝光</b>，小号完成<b>转化承接</b>。三号协同已验证有效，但预算分配需要优化。</div>
+          </div>
+          <div style="padding:12px 14px;background:rgba(200,56,56,.07);border-radius:8px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:6px">⚠️ 当前问题</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);color:var(--charcoal);line-height:1.7">主号消耗占大头，但转化率仅0.02%。<b style="color:#c0392b">鸿大yoyo触达仅19,698人</b>，却贡献60单成交——这个效率的账号应当是预算主力。</div>
+          </div>
+          <div style="padding:12px 14px;background:rgba(122,140,110,.08);border-radius:8px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal);margin-bottom:6px">🎯 优化方向</div>
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);color:var(--charcoal);line-height:1.7">预算向中小号倾斜，保留主号声量的同时将<b style="color:var(--olive)">鸿大yoyo预算扩大3–5倍</b>，目标：上海新店开业后yoyo专注回收场景承接。</div>
+          </div>
+        </div>
+        <!-- 底部数据条 -->
+        <div style="margin-top:auto;padding-top:12px;display:flex;gap:8px">
+          <div style="flex:1;padding:9px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:16px;font-weight:900;color:var(--olive)">60单</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">yoyo成交</div>
+          </div>
+          <div style="flex:1;padding:9px 10px;background:rgba(122,140,110,.08);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:16px;font-weight:900;color:var(--olive)">19,698</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">触达UV</div>
+          </div>
+          <div style="flex:1;padding:9px 10px;background:rgba(255,215,0,.15);border-radius:7px;text-align:center">
+            <div style="font-family:var(--F);font-size:16px;font-weight:900;color:var(--oliveD)">15×</div>
+            <div style="font-family:var(--F);font-size:10px;color:var(--muted);margin-top:2px">vs主号效率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S6 搜索账号 ══ -->
+<section>
+<div class="slide-inner bg-dark">
+  <div class="top-bar accent"></div>
+  <div class="corner-tl dark"></div><div class="corner-br dark"></div>
+  <div class="logo dark"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num dark">08 / 12</div>
+  <div class="slide-head full"><h2 class="dark">搜索场域 × 账号矩阵</h2><p class="dark">两大被忽视的增量机会</p></div>
+  <div class="slide-body">
+    <!-- 左 -->
+    <div class="glass s6-col">
+      <div class="s6-stitle">搜索场域：预算1% 效率差200倍</div>
+      <div class="s6-sub">当前预算分配 vs 成交转化率</div>
+      <div class="s6-field hi">
+        <div class="s6-field-name">发现流（全站智投）</div>
+        <div class="s6-field-stats"><div class="s6-field-stat">预算占比 <b>90%</b></div><div class="s6-field-stat">成交转化率 <b>0.02%</b></div></div>
+      </div>
+      <div class="s6-field key">
+        <div class="s6-field-name" style="color:var(--olive);font-weight:900">搜索场域</div>
+        <div class="s6-field-stats"><div class="s6-field-stat">预算占比 <b>1%</b></div><div class="s6-field-stat">成交转化率 <b style="color:var(--olive);font-size:1.1em">4.0%</b></div></div>
+      </div>
+      <div class="s6-divlbl">搜索词实测成交率</div>
+      <div class="s6-words">
+        <div class="s6-word-row"><div class="s6-word">LV回收</div><div class="s6-rate">4.0%</div></div>
+        <div class="s6-word-row"><div class="s6-word">香奈儿中古包</div><div class="s6-rate">2.25%</div></div>
+        <div class="s6-word-row"><div class="s6-word">1–2w包包</div><div class="s6-rate">1.23%</div></div>
+        <div class="s6-word-row"><div class="s6-word">LAAND VTG</div><div class="s6-rate">1.03%</div></div>
+        <div class="s6-word-row" style="background:rgba(200,184,154,.18)"><div class="s6-word" style="color:var(--olive);font-weight:700">全站发现流均值</div><div class="s6-rate" style="color:var(--muted)">0.02%</div></div>
+      </div>
+      <div style="margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(122,140,110,.15)">
+        <div style="font-family:var(--F);font-size:11px;color:var(--muted);line-height:1.8">搜索词成交率最高达<br><b style="color:var(--olive);font-size:1.15em">4.0%</b>，是全站均值的 <b style="color:var(--olive)">200倍</b><br>预算占比仅 <b style="color:var(--olive)">1%</b> — 严重低配</div>
+        <div style="font-family:var(--F);font-size:52px;font-weight:900;color:rgba(122,140,110,.09);line-height:1;flex-shrink:0;margin-left:12px">200×</div>
+      </div>
+    </div>
+    <!-- 右 -->
+    <div class="glass s6-col">
+      <div class="s6-stitle">账号矩阵效率排名</div>
+      <div class="s6-accs">
+        <div class="s6-acc-row hot"><div><div class="s6-acc-name hot">🔥 鸿大yoyo（回收专号）</div><div class="s6-acc-sub">触达 1.97万</div></div><div class="s6-acc-rate">0.30%</div><div class="s6-acc-act" style="color:var(--olive);font-weight:700">大幅加投</div></div>
+        <div class="s6-acc-row"><div><div class="s6-acc-name">LAAND VTG 小号</div><div class="s6-acc-sub">触达 16.2万</div></div><div class="s6-acc-rate">0.16%</div><div class="s6-acc-act">增加投入</div></div>
+        <div class="s6-acc-row"><div><div class="s6-acc-name">尤费斯二奢店</div><div class="s6-acc-sub">触达 8.5万</div></div><div class="s6-acc-rate">0.16%</div><div class="s6-acc-act">增加投入</div></div>
+        <div class="s6-acc-row"><div><div class="s6-acc-name">多号矩阵（龙哥/潘琪等）</div><div class="s6-acc-sub">触达 各6–8万</div></div><div class="s6-acc-rate" style="font-size:.9em">0.12–0.16%</div><div class="s6-acc-act">维持</div></div>
+        <div class="s6-acc-row"><div><div class="s6-acc-name">iam尤费斯</div><div class="s6-acc-sub">触达 62.2万</div></div><div class="s6-acc-rate">0.08%</div><div class="s6-acc-act">适度增加</div></div>
+        <div class="s6-acc-row"><div><div class="s6-acc-name">主号 VTG尤费斯</div><div class="s6-acc-sub">触达 489万</div></div><div class="s6-acc-rate">0.02%</div><div class="s6-acc-act">品牌声量</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer dark">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S_SEARCH 搜索场域分析 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">10 / 12</div>
+  <div class="slide-head" style="padding-left:230px"><h2>场域投放分析</h2><p>搜索场域几乎零预算，但效率是发现流的 70–200倍</p></div>
+  <div class="slide-body" style="gap:10px">
+    <!-- 左：场域现状表 + 搜索词成交率 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:0 0 auto">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">3.1 场域流量现状</div>
+        <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(10px,.95vw,12px)">
+          <div style="display:table-row;background:rgba(122,140,110,.15)">
+            <div style="display:table-cell;padding:5px 8px;font-weight:700">场域</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;text-align:right">触达UV</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700;text-align:right">占比</div>
+            <div style="display:table-cell;padding:5px 8px;font-weight:700">评价</div>
+          </div>
+          <div style="display:table-row"><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08)">全站智投（发现流）</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;font-weight:700;color:var(--oliveD)">565.2万</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;color:var(--charcoal)">~90%</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);color:var(--charcoal)">过度集中</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08)">信息流竞价</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;font-weight:700;color:var(--oliveD)">45.7万</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;color:var(--charcoal)">~8%</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);color:var(--charcoal)">正常补充</div></div>
+          <div style="display:table-row;background:rgba(192,57,43,.1)"><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);font-weight:700">搜索竞价</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;font-weight:900;color:#c0392b">2.8万</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);text-align:right;font-weight:700;color:#c0392b">~1%</div><div style="display:table-cell;padding:5px 8px;border-bottom:1px solid rgba(0,0,0,.08);font-weight:700;color:#c0392b">⚠️ 严重不足</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:5px 8px">视频流</div><div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--oliveD)">1.7万</div><div style="display:table-cell;padding:5px 8px;text-align:right;color:var(--charcoal)">&lt;1%</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">少量覆盖</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:14px 18px;flex:1">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">3.2 搜索词实测成交率</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(122,140,110,.1);border-radius:6px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">LV回收</div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="font-family:var(--F);font-size:10px;color:var(--charcoal)">5单 / ¥13.4消耗</div><div style="font-family:var(--F);font-size:clamp(13px,1.2vw,15px);font-weight:900;color:var(--oliveD)">4.0%</div></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(122,140,110,.08);border-radius:6px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">香奈儿中古包</div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="font-family:var(--F);font-size:10px;color:var(--charcoal)">5单 / ¥27.8消耗</div><div style="font-family:var(--F);font-size:clamp(13px,1.2vw,15px);font-weight:900;color:var(--oliveD)">2.25%</div></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(122,140,110,.1);border-radius:6px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">LAAND VTG</div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="font-family:var(--F);font-size:10px;color:var(--charcoal)">6单 / ¥88.4消耗</div><div style="font-family:var(--F);font-size:clamp(13px,1.2vw,15px);font-weight:900;color:var(--oliveD)">1.03%</div></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(122,140,110,.08);border-radius:6px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">1–2w包包</div>
+            <div style="display:flex;align-items:center;gap:12px"><div style="font-family:var(--F);font-size:10px;color:var(--charcoal)">7单 / ¥100.8消耗</div><div style="font-family:var(--F);font-size:clamp(13px,1.2vw,15px);font-weight:900;color:var(--oliveD)">1.23%</div></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(200,56,56,.08);border-radius:6px;margin-top:4px">
+            <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);color:var(--charcoal)">全站发现流均值</div>
+            <div style="font-family:var(--F);font-size:clamp(13px,1.2vw,15px);font-weight:900;color:var(--charcoal)">0.02%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：建议词表 + 三层计划 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="glass" style="padding:14px 18px;flex:1;display:flex;flex-direction:column">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--olive)">立即布局的搜索词（3.2）</div>
+        <div style="display:table;width:100%;border-collapse:collapse;font-family:var(--F);font-size:clamp(10px,.9vw,12px)">
+          <div style="display:table-row;background:rgba(122,140,110,.08)">
+            <div style="display:table-cell;padding:8px 10px;font-weight:700">优先级</div>
+            <div style="display:table-cell;padding:8px 10px;font-weight:700">词类</div>
+            <div style="display:table-cell;padding:8px 10px;font-weight:700">核心词</div>
+            <div style="display:table-cell;padding:8px 10px;font-weight:700;text-align:right">预期成交率</div>
+          </div>
+          <div style="display:table-row;background:rgba(192,57,43,.15)"><div style="display:table-cell;padding:9px 10px;font-weight:900;color:#c0392b">P0</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">回收词</div><div style="display:table-cell;padding:5px 8px;font-weight:700;color:white">LV回收·奢侈品回收·香奈儿回收</div><div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--oliveD)">1.3–4.0%</div></div>
+          <div style="display:table-row;background:rgba(192,57,43,.1)"><div style="display:table-cell;padding:9px 10px;font-weight:900;color:#c0392b">P0</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">品牌词</div><div style="display:table-cell;padding:5px 8px;font-weight:700;color:white">laandvintage·LAAND中古</div><div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--oliveD)">1.0%+</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--oliveD)">P1</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">中古品类</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">香奈儿中古包·BV中古·LV中古</div><div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--oliveD)">1.0–2.3%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:5px 8px;font-weight:700;color:var(--oliveD)">P1</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">地域词</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">上海中古包·北京奢侈品回收</div><div style="display:table-cell;padding:5px 8px;text-align:right;font-weight:700;color:var(--oliveD)">0.5–1.0%</div></div>
+          <div style="display:table-row"><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">P2</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">价格词</div><div style="display:table-cell;padding:9px 10px;color:var(--charcoal)">1–2万包包·一万多的香奈儿</div><div style="display:table-cell;padding:5px 8px;text-align:right;color:var(--charcoal)">0.6–1.4%</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:14px 18px;flex:1">
+        <div style="font-family:var(--F);font-size:clamp(12px,1.2vw,14px);font-weight:900;color:var(--charcoal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--accent)">3.4 三层计划结构</div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+          <div style="display:flex;gap:10px;align-items:stretch">
+            <div style="width:4px;background:#c0392b;border-radius:2px;flex-shrink:0"></div>
+            <div><div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">第一层：搜索精准词（建议占比30%）</div><div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--charcoal);margin-top:3px">目标成交转化 · 回收词+品牌词 · 按私信开口出价</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:stretch">
+            <div style="width:4px;background:var(--olive);border-radius:2px;flex-shrink:0"></div>
+            <div><div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">第二层：全站智投-精准人群（建议占比50%）</div><div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--charcoal);margin-top:3px">高消费人群+时尚箱包兴趣 · 主推BV+稀有款内容</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:stretch">
+            <div style="width:4px;background:var(--accent);border-radius:2px;flex-shrink:0"></div>
+            <div><div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">第三层：发现流-品牌曝光（建议占比20%）</div><div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--charcoal);margin-top:3px">宽泛人群声量 · 低价CPM · 爆款笔记（香奈儿拆箱类）</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+
+<!-- ══ S7 上海竞品 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">09 / 12</div>
+  <div class="s7-badge"><div class="s7-badge-lbl">上海定向开口成本</div><div class="s7-badge-val">全场最低 🏆</div></div>
+  <div class="slide-head"><h2>市场拓展方向</h2><p>突破上海阵地 — LAAND 开口成本全场最低，扩量空间大</p></div>
+  <div class="slide-body">
+    <div class="s7-body">
+      <div class="s7-tables">
+        <div class="glass s7-tbl">
+          <div class="s7-ttitle">客户指定竞品</div>
+          <table class="s7">
+            <tr><th class="la" style="background:var(--charcoal)">品牌</th><th style="background:var(--charcoal)">账号</th><th style="background:var(--charcoal)">消耗规模</th><th style="background:var(--charcoal)">开口成本</th><th style="background:var(--charcoal)">近期趋势</th></tr>
+            <tr class="hl"><td>LAAND（我方）</td><td class="c">LAAND VTG</td><td class="c">低（上海定向）</td><td class="c">🟢 最低</td><td class="c">→ 待加量</td></tr>
+            <tr><td>爱奢家</td><td class="c">多账号矩阵</td><td class="c">高</td><td class="c">🟡 中</td><td class="c">⬇️ 整体下滑</td></tr>
+            <tr><td>ami二奢</td><td class="c">主账号</td><td class="c">中</td><td class="c">🔴 高</td><td class="c">⬇️ -39%大跌</td></tr>
+            <tr><td>顶奢</td><td class="c">顶奢回收</td><td class="c">中低</td><td class="c">🔴 最高</td><td class="c">⬇️ 下滑</td></tr>
+            <tr><td>遇见奢品</td><td class="c">—</td><td class="c">极低</td><td class="c">—</td><td class="c">几乎未投放</td></tr>
+          </table>
+        </div>
+        <div class="glass s7-tbl">
+          <div class="s7-ttitle">上海全赛道消耗排名</div>
+          <table class="s7">
+            <tr><th style="background:var(--oliveD)">排名</th><th class="la" style="background:var(--oliveD)">竞品</th><th style="background:var(--oliveD)">规模</th><th style="background:var(--oliveD)">成本</th><th style="background:var(--oliveD)">关注</th></tr>
+            <tr><td class="c">🥇 1</td><td>爱奢家矩阵（合计）</td><td class="c">最高</td><td class="c">🟡 中</td><td class="c">⚠️ 最大竞品</td></tr>
+            <tr class="iogo"><td class="c">🥈 2</td><td>ioGo二奢超市</td><td class="c">次高</td><td class="c">🟢 低–中</td><td class="c">🔥 快速扩张</td></tr>
+            <tr><td class="c">🥉 3</td><td>上海余创品嘉奢品汇</td><td class="c">高</td><td class="c">🔴 高</td><td class="c">—</td></tr>
+            <tr><td class="c">4</td><td>小刘奢品回收</td><td class="c">高</td><td class="c">🔴 高</td><td class="c">—</td></tr>
+            <tr><td class="c">5</td><td>奢见-蛾子收包</td><td class="c">中高</td><td class="c">🟢 低</td><td class="c">可参考打法</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="glass s7-strat">
+        <div class="s7-strat-title">上海开店投放策略</div>
+        <div class="s7-strat-inner">
+          <div class="s7-strat-col">
+            <div class="s7-phase">开店期（前3月）</div>
+            <div class="s7-tip">• 搜索词：上海中古包 / 上海奢侈品回收</div>
+            <div class="s7-tip">• 内容：新店开业 + 门店探店视频</div>
+            <div class="s7-tip">• 定位：高端二奢首选 LAAND</div>
+          </div>
+          <div class="s7-strat-div"></div>
+          <div class="s7-strat-col">
+            <div class="s7-phase">稳定期（3月后）</div>
+            <div class="s7-tip">• 上海地域预算提升 3–4 倍</div>
+            <div class="s7-tip">• 分配：搜索40% + 信息流35% + yoyo25%</div>
+            <div class="s7-tip">• 内容：上海老钱风格差异化定位</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+
+<!-- ══ S_PRIORITY 综合优先级 ══ -->
+<section>
+<div class="slide-inner bg-light">
+  <div class="top-bar"></div>
+  <div class="corner-tl"></div><div class="corner-br dark"></div>
+  <div class="logo"><div class="l1">LAAND</div><div class="l2">VINTAGE</div></div>
+  <div class="slide-num">11 / 12</div>
+  <div class="slide-head"><h2>综合行动优先级</h2><p>从最高ROI到品类扩张——按顺序执行</p></div>
+  <div class="slide-body" style="gap:10px">
+    <!-- P0 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div style="padding:10px 16px;background:linear-gradient(135deg,#c0392b,#e74c3c);border-radius:10px;flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:white">🔴 P0 — 立即执行</div>
+        <div style="font-family:var(--F);font-size:10px;color:rgba(255,255,255,.7);margin-top:2px">阻力低、ROI高，本周内开始</div>
+      </div>
+      <div class="glass" style="padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:10px">
+        <div style="padding:10px 14px;background:rgba(192,57,43,.08);border-radius:8px;border-left:3px solid #c0392b">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">打通成交金额回传</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">聚光后台→工具→转化追踪→新建「私信成交」目标<br>解锁真实ROI，优化定向精准度</div>
+          <div style="margin-top:6px;display:flex;gap:8px"><div style="font-family:var(--F);font-size:10px;padding:2px 8px;background:rgba(192,57,43,.15);border-radius:4px;color:#c0392b">预期价值 ★★★★★</div><div style="font-family:var(--F);font-size:10px;padding:2px 8px;background:rgba(122,140,110,.1);border-radius:4px;color:var(--olive)">难度 ⭐⭐ 中</div></div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(192,57,43,.08);border-radius:8px;border-left:3px solid #c0392b">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">开启搜索场域投放</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">布局回收词(LV回收/奢侈品回收)+品牌词<br>搜索词成交率4%，是发现流的200倍</div>
+          <div style="margin-top:6px;display:flex;gap:8px"><div style="font-family:var(--F);font-size:10px;padding:2px 8px;background:rgba(192,57,43,.15);border-radius:4px;color:#c0392b">预期价值 ★★★★★</div><div style="font-family:var(--F);font-size:10px;padding:2px 8px;background:rgba(122,140,110,.1);border-radius:4px;color:var(--olive)">难度 ⭐ 低</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- P1 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div style="padding:10px 16px;background:linear-gradient(135deg,var(--oliveD),var(--olive));border-radius:10px;flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:white">🟡 P1 — 本月内完成</div>
+        <div style="font-family:var(--F);font-size:10px;color:rgba(255,255,255,.7);margin-top:2px">内容+账号层面优化，高回报</div>
+      </div>
+      <div class="glass" style="padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px">
+        <div style="padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">加大BV内容投入 6.4%→15–20%</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">受众第一偏好品牌(TGI 8929)严重低配<br>选题：hobo/双桥/稀有款/档次对比</div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">大幅加投「鸿大yoyo」账号</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">转化率0.30%是主号15倍<br>预算扩大3–5倍，专注回收场景承接</div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(122,140,110,.08);border-radius:8px;border-left:3px solid var(--olive)">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">上海新店专项搜索词布局</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">上海TGI 277，开口成本25元远低行业均值100–150元<br>目标：搜索预算占比提至30%+</div>
+        </div>
+      </div>
+    </div>
+    <!-- P2 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div style="padding:10px 16px;background:linear-gradient(135deg,#5d6d7e,#85929e);border-radius:10px;flex-shrink:0">
+        <div style="font-family:var(--F);font-size:clamp(13px,1.3vw,16px);font-weight:900;color:white">⚪ P2 — 下季度规划</div>
+        <div style="font-family:var(--F);font-size:10px;color:rgba(255,255,255,.7);margin-top:2px">中长期品类扩张与机制建设</div>
+      </div>
+      <div class="glass" style="padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px">
+        <div style="padding:10px 14px;background:rgba(122,140,110,.05);border-radius:8px;border-left:3px solid var(--accent)">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">增加珠宝/搭配类视频内容</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">配饰TGI 450，拓展梵克雅宝/爱马仕配饰场景<br>包+穿搭内容，覆盖整体造型偏好人群</div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(122,140,110,.05);border-radius:8px;border-left:3px solid var(--accent)">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,13px);font-weight:700;color:var(--charcoal)">建立定期数据复盘机制</div>
+          <div style="font-family:var(--F);font-size:clamp(10px,.9vw,12px);color:var(--muted);margin-top:4px;line-height:1.6">回传数据回收+90天滚动成交率追踪<br>以「成交用户」为样本建立定向人群包</div>
+        </div>
+        <div style="margin-top:auto;padding:12px 14px;background:rgba(122,140,110,.08);border-radius:8px">
+          <div style="font-family:var(--F);font-size:clamp(11px,1.05vw,12.5px);color:var(--charcoal);line-height:1.7">📌 核心KPI建议<br><b style="color:var(--olive)">短期</b>：上海开口量 + 开口成本（对标行业100–150元）<br><b style="color:var(--olive)">中期</b>：90天滚动成交率 &gt; 0.5%<br><b style="color:var(--olive)">长期</b>：打通回传后系统ROI &gt; 3.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+<!-- ══ S9 ENDING ══ -->
+<section>
+<div class="slide-inner bg-dark">
+  <div class="top-bar accent"></div>
+  <div class="s9-inner">
+    <div class="s9-watermark">LAAND</div>
+    <div class="s9-card glass">
+      <div class="s9-headline">让数据照亮下一步</div>
+      <div class="s9-div"></div>
+      <div class="s9-step"><span>01</span>打通成交回传 → 解锁真实ROI</div>
+      <div class="s9-step"><span>02</span>搜索场域布局 → 抓住高意向流量</div>
+      <div class="s9-step"><span>03</span>BV内容扩量 → 命中受众第一偏好</div>
+      <div class="s9-div2"></div>
+      <div class="s9-brand">LAAND VINTAGE × 小红书投放团队</div>
+      <div class="s9-date">2025.8 — 2026.1 复盘 | 2026.4 出品</div>
+    </div>
+  </div>
+  <div class="slide-footer dark">LAAND VTG × 小红书 | 投放复盘报告 2025.8–2026.1 | 内部保密</div>
+</div>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash:true, controls:true, progress:true, center:false,
+  width:1330, height:750, margin:0.03,
+  minScale:0.2, maxScale:2.0,
+  transition:'fade', transitionSpeed:'fast',
+});
+</script>
+</body>
+</html>
